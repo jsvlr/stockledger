@@ -21,13 +21,13 @@ class SupplierResource extends Resource
 {
     protected static ?string $model = Supplier::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::BuildingOffice2;
 
     protected static ?string $recordTitleAttribute = 'name';
 
     public static function getEloquentQuery(): Builder
     {
-        $user = auth()->user();
+        $user = filament()->auth()->user();
 
         if (! $user instanceof User || ! \is_string($user->getAttribute('business_id'))) {
             throw new LogicException('A business user is required to access suppliers.');

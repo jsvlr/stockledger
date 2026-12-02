@@ -11,6 +11,7 @@ use Filament\Panel;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
@@ -97,5 +98,10 @@ class User extends Authenticatable implements FilamentUser, HasAvatar, HasName
         $ownerRole = Role::findOrCreate('owner', 'web');
         $ownerRole->syncPermissions($permissions);
         $this->assignRole($ownerRole);
+    }
+
+    public function business(): BelongsTo
+    {
+        return $this->belongsTo(Business::class);
     }
 }
